@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroTech Innovations</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL STYLES */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+  font-family:'Poppins', sans-serif;
+  color:#222;
+  background:#f4f6fa;
+  scroll-behavior:smooth;
+}
+a {text-decoration:none; color:inherit;}
+section {padding:100px 20px; opacity:0; transform:translateY(30px); transition:0.8s ease;}
+section.visible {opacity:1; transform:translateY(0);}
+h2 {text-align:center; margin-bottom:30px; color:#0a2540; font-size:2rem;}
+button {
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+  padding:12px 25px;
+  background:#00aaff;
+  color:white;
+  font-weight:600;
+  transition:0.3s;
+}
+button:hover {background:#0078d7; transform:scale(1.05);}
+img {width:100%; border-radius:12px; display:block;}
+
+/* HEADER */
+header {
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(10,37,64,0.95);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  z-index:100;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+header h1 {color:#ffae00; font-size:28px;}
+nav a {margin-left:25px; font-weight:600; transition:0.3s;}
+nav a:hover {color:#00cfff;}
+
+/* HERO SECTION - with background image */ 
+.hero {
+  position: relative;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:rgb(252, 249, 249);
+  background: linear-gradient(rgba(238, 245, 240, 0.7), rgba(15, 14, 14, 0.7)),
+            url('02.jpg') center/cover no-repeat fixed;
+  background-size: cover;
+}
+.hero h2 {
+  font-size:52px;
+  margin-bottom:20px;
+  text-shadow:0 3px 10px rgba(0,0,0,0.6);
+}
+.hero p {
+  max-width:700px;
+  font-size:18px;
+  line-height:1.6;
+  text-shadow:0 2px 8px rgba(0,0,0,0.6);
+}
+.hero .btn {margin-top:30px; font-size:16px;}
+
+/* ABOUT SECTION */
+.about {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+  background:linear-gradient(135deg,#ffffff,#e8f1f8);
+}
+.about img {
+  width:450px;
+  background:#ddd;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+.about-text {max-width:600px;}
+.about-text p {line-height:1.7; font-size:16px; color:#444;}
+
+/* SERVICES SECTION */
+.services {
+  background:linear-gradient(120deg,#f9fcff,#e9f3ff);
+}
+.services .service-list {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  margin-top:40px;
+}
+.service {
+  background:#fff;
+  width:280px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  border-radius:12px;
+  transition:0.3s;
+}
+.service:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+.service h3 {color:#0078d7; margin:15px 0 10px;}
+.service img {height:180px; object-fit:cover; border-radius:10px;}
+
+/* PROJECTS SECTION */
+.projects {
+  background:linear-gradient(135deg,#f4f6fa,#e2ebf5);
+  text-align:center;
+}
+.project-list {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  margin-top:40px;
+}
+.project {
+  background:#fff;
+  width:300px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  overflow:hidden;
+  transition:0.3s;
+}
+.project:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+.project img {width:100%; height:200px; object-fit:cover;}
+.project h3 {color:#0078d7; margin:15px 0 10px;}
+.project p {font-size:14px; color:#555; padding:0 10px 20px;}
+
+/* TEAM SECTION */
+.team {
+  background:linear-gradient(120deg,#ffffff,#f3f7fb);
+}
+.team-members {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+}
+.member {
+  background:#fff;
+  width:220px;
+  padding:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  border-radius:12px;
+  transition:0.3s;
+  text-align:center;
+}
+.member:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+.member img {height:220px; object-fit:cover; border-radius:12px;}
+.member h3 {margin:10px 0 5px; color:#0078d7;}
+.member p {font-size:14px; color:#555;}
+
+/* TESTIMONIALS */
+.testimonials {
+  background:linear-gradient(135deg,#ffffff,#f0f5fb);
+  text-align:center;
+}
+.testimonials .testimonial-list {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  margin-top:40px;
+}
+.testimonial {
+  background:#f5f8fb;
+  padding:25px;
+  width:280px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.testimonial img {
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:15px;
+}
+.testimonial p {font-size:14px; color:#444; font-style:italic;}
+
+/* CONTACT */
+.contact {
+  background:linear-gradient(135deg,#0a2540,#00182b);
+  color:white;
+  text-align:center;
+  padding:80px 20px;
+}
+.contact input, .contact textarea {
+  width:300px;
+  max-width:90%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:none;
+}
+.contact button {margin-top:15px;}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+  background:#00182b;
+  color:#ccc;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  header{flex-direction:column;}
+  .about{flex-direction:column; text-align:center;}
+  .service-list,.team-members,.project-list,.testimonial-list{flex-direction:column; align-items:center;}
+  .about img{width:90%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ ElectroTech Innovations</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#team">Team</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Empowering Electronics Innovation</h2>
+  <p>Advanced electronics solutions, robotics, and IoT projects to inspire engineers of tomorrow.</p>
+  <button class="btn" onclick="scrollToSection('about')">Learn More</button>
+</section>
+
+<section class="about" id="about">
+  <div class="about-text">
+    <h2>About ElectroTech</h2>
+    <p>ElectroTech Innovations was founded in 2020 with a mission to empower engineers, students, and tech enthusiasts through cutting-edge electronics, robotics, and IoT solutions. Our passion is to bring ideas to life, from concept to prototype, and foster innovation in every project we undertake.</p>
+    <p>We believe that hands-on experience is the key to learning. That's why we offer workshops, training programs, and collaborative projects that allow participants to develop real-world skills in electronics and embedded systems.</p>
+    <p>Our vision is to be at the forefront of technological innovation, helping organizations, startups, and individuals achieve their goals with smart, sustainable, and efficient solutions. At ElectroTech, we don’t just build electronics – we build the future.</p>
+  </div>
+  <img src="01.webp" alt="ElectroTech Lab">
+</section>
+
+<section class="services" id="services">
+  <h2>Our Services</h2>
+  <div class="service-list">
+    <div class="service"><img src="pcb.jpg" alt="PCB Design"><h3>PCB Design</h3><p>Custom printed circuit board design and prototyping.</p></div>
+    <div class="service"><img src="gama.jpeg" alt="Automation"><h3>Automation</h3><p>Industrial & home automation solutions.</p></div>
+    <div class="service"><img src="IOT.jpeg" alt="IoT Systems"><h3>IoT Systems</h3><p>Connected devices and embedded systems design.</p></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Our Projects</h2>
+  <div class="project-list">
+    <div class="project"><img src="45.jpeg" alt="Smart Home Automation"><h3>Smart Home Automation</h3><p>An IoT-based solution to control lights, security, and appliances remotely.</p></div>
+    <div class="project"><img src="robo_image.jpg" alt="Robotics Workshop"><h3>Robotics Workshop</h3><p>Hands-on robotics training program for students and engineers.</p></div>
+    <div class="project"><img src="pcb.jpg" alt="PCB Prototype"><h3>PCB Prototype</h3><p>Custom PCB design and prototyping for industrial applications.</p></div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <h2>Meet Our Team</h2>
+  <div class="team-members">
+    <div class="member"><img src="1.jpg" alt="Member 1"><h3>Jonathan Nahayo</h3><p>Technical Director</p></div>
+    <div class="member"><img src="jay.jpg" alt="Member 2"><h3>Jonathan Jay</h3><p>IoT Engineer</p></div>
+    <div class="member"><img src="deborah.jpg" alt="Member 3"><h3>Deborah Uwase</h3><p>PCB Designer</p></div>
+    <div class="member"><img src="f.jpg" alt="Member 4"><h3>Fidele Igiraneza</h3><p>Embedded Developer</p></div>
+    <div class="member"><img src="judith.jpg" alt="Member 5"><h3>Judith Uwineza</h3><p>Innovation Lead</p></div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-list">
+    <div class="testimonial"><img src="47.jpg" alt="Client 1"><p>"ElectroTech delivered our project on time with amazing quality. Highly recommend!"</p></div>
+    <div class="testimonial"><img src="rebecca.jpg" alt="Client 2"><p>"Innovative solutions and excellent support throughout our collaboration."</p></div>
+    <div class="testimonial"><img src="prince.jpg" alt="Client 3"><p>"Professional team with expertise in robotics and IoT systems."</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <p>Questions or collaboration? Reach out today!</p>
+  <input type="text" id="name" placeholder="Your Name"><br>
+  <input type="email" id="email" placeholder="Your Email"><br>
+  <textarea id="message" placeholder="Your Message" rows="4"></textarea><br>
+  <button onclick="submitContact()">Send Message</button>
+</section>
+
+<footer>© 2025 ElectroTech Innovations — All Rights Reserved.</footer>
+
+<script>
+// Smooth scroll
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+
+// Contact form
+function submitContact(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const message=document.getElementById('message').value.trim();
+  if(!name||!email||!message){alert("Please fill all fields!"); return;}
+  alert(`Thank you ${name}! We received your message.`);
+  document.getElementById('name').value='';
+  document.getElementById('email').value='';
+  document.getElementById('message').value='';
+}
+
+// Reveal sections on scroll
+const sections=document.querySelectorAll('section');
+const revealOnScroll=()=>{
+  const trigger=window.innerHeight/1.1;
+  sections.forEach(s=>{
+    const top=s.getBoundingClientRect().top;
+    if(top<trigger)s.classList.add('visible');
+  });
+};
+window.addEventListener('scroll',revealOnScroll);
+revealOnScroll();
+</script>
+
+</body>
+</html>
+
